@@ -19,13 +19,11 @@ wallet didn't create right away. the wallet create as the moment user touch buyi
 def get_or_create_wallet(user, asset):
     wallet, created = Wallet.objects.get_or_create(user=user, asset=asset)
     return wallet
-
 to keep it simple and take less processing power.
 
 phone format is Iran-specific
 
 separated Email and phone one time password model and services.
-
 
 the authentications will be based on the simple JWT tokens
 

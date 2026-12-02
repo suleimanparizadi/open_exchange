@@ -1,7 +1,7 @@
+import uuid
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
-import uuid
-
+from utils import validators
 
 from .manager import UserManager
 
@@ -17,7 +17,8 @@ class User(AbstractBaseUser, PermissionsMixin):
         unique=True
     )
 
-    phone_number = models.CharField(max_length=11, unique=True)
+    phone_number = models.CharField(max_length=11, unique=True,
+                                    validators=[validators.phone_validator])
     is_phone_verified = models.BooleanField(default=False)
 
     email = models.EmailField(max_length=225, unique=True)
