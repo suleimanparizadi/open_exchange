@@ -1,8 +1,8 @@
 from rest_framework import serializers
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-
 
 
 User = get_user_model()
@@ -31,8 +31,13 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         return value
 
 
-class UserLoginSerializer(serializers.Serializer):
-   phone_number = serializers.CharField(max_length=11)
-   password = serializers.CharField(max_length=225)
+# for login we don't need custom serializers, just JWT built in serializer
+class PhoneTokenObtainPairSerializer(TokenObtainPairSerializer):
+    username_field = 'phone_number'
+
+
+class VerifyOTPSerializer(serializers.Serializer):
+   code = serializers.CharField(max_length=6)
+
 
    

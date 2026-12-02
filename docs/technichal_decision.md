@@ -33,3 +33,10 @@ Login remains phone + password. OTP-only login rejected: single-factor risk (SIM
 
 
 "Login uses phone_number + password. Email login rejected: it does not mitigate SIM swap (which attacks the phone channel, not the login form) and introduces email takeover as an alternate attack path. SIM swap risk is mitigated by not using SMS OTP for login and by preferring email OTP for sensitive actions. TOTP considered for Phase 6+
+
+
+# serializers 
+
+for login we'll using simple JWT built in serializer. just changed the username_field to phone number.
+
+when a registered user asks for verify phone number or email we do not ask for phone or email again. we send it to what is registered by before.
