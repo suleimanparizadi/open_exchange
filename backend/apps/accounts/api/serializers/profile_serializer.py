@@ -11,24 +11,20 @@ class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
-            'phone_number', 
-            'first_name', 
-            'last_name', 
-            'email',
-            'date_of_birth',
-            'created_at',
-            'last_login_at',
-            'is_admin'
+            "phone_number", "first_name", "last_name", "email",
+            "date_of_birth", "created_at", "last_login",
+            "is_phone_verified", "is_email_verified",
         ]
-        read_only_fields = ['phone_number', 'created_at',
-                             'last_login_at']
+        read_only_fields = ["phone_number", "email", "created_at", 
+                            "last_login","is_phone_verified",
+                              "is_email_verified",]
       
 
       
 
 class ChangePasswordSerializer(serializers.Serializer):
     old_password = serializers.CharField(write_only=True)
-    new_password = serializers.CharField(write_only=True, min_length=8)
+    new_password = serializers.CharField(write_only=True)
     confirm_password = serializers.CharField(write_only=True)
 
 
@@ -39,3 +35,6 @@ class ChangePasswordSerializer(serializers.Serializer):
                 {'confirm_password': "Passwords do not match."}
             )
         return attrs
+
+
+    
