@@ -8,9 +8,10 @@ class AssetSerializer(serializers.ModelSerializer):
 
 
 class TradingPairSerializer(serializers.ModelSerializer):
-    base_asset = serializers.CharField(source="base_asset.symbol", read_only=True)
-    quote_asset = serializers.CharField(source="quote_asset.symbol", read_only=True)
+    base_asset = serializers.CharField(read_only=True)
+    quote_asset = serializers.CharField(read_only=True)
 
     class Meta:
         model = assets.TradingPair
         fields = ["symbol", "base_asset", "quote_asset"]
+
