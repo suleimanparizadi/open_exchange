@@ -26,10 +26,16 @@ class Wallet(models.Model):
 
     class Meta:
 
-        constraint = [
-            models.UniqueConstraint(fields=['user', 'asset'],
-                                    name="unique_user_asset_wallet"),                                    
-        ]
-        ordering = ['asset_symbol']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'asset'],
+                name="unique_user_asset_wallets"
+                                    )
+                                    ]
+        ordering = ['asset__symbol']
 
-        
+
+
+    @property
+    def total_balance(self):
+        return self.available_balance + self.locked_balance
