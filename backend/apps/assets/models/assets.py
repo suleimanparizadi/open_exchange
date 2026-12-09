@@ -43,7 +43,7 @@ class TradingPair(models.Model):
 
     class Meta:
         ordering = ['symbol']
-        constraints = [
+        constraints = [ #to avoid conflicts later on matching engine
             models.UniqueConstraint(
                 fields=['base_asset', 'quote_asset'], name='unique_trading_pair'
             ),
