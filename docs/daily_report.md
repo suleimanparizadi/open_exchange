@@ -19,3 +19,18 @@ working on OTP services
 day 5
 the OTP service is fixed.
 the service for register unverified users is done.
+
+
+day 6 
+
+account serializer is done.
+bugs fixed in services.
+
+day 7 
+
+views is done.
+
+day 8 
+
+the assets model, serializer and view is done.
+
