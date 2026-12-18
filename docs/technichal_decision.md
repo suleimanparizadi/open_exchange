@@ -1,6 +1,5 @@
 \*\*Why separated the matching engine from Django?
 
-
 Different responsibility\*\*
 
 **and the rust engine must be focus on matching its not seconde financial backend**
@@ -31,8 +30,6 @@ for login we'll using simple JWT built in serializer. just changed the username\
 
 when a registered user asks for verify phone number or email we do not ask for phone or email again. we send it to what is registered by before.
 
-
-
 **Wallet**
 
 **wallet in this API is basically a container for the crypto currency. Not the real wallet.**
@@ -44,3 +41,7 @@ The Ledger will remain as a source of truth. All transictions will be double ent
 The wallet balance is a cache, the ledger report is truth.
 
 
+
+The Asset model is for assets like BTC, USDT or … .
+
+and it will connected to Ledger model without wallet, because of the some account type like fee, which they don’t have any wallets
